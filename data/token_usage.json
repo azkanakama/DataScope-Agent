@@ -1,0 +1,19 @@
+{
+  "envelope": {
+    "per_run_tokens": 24800,
+    "runs_per_day": 600,
+    "daily_tokens": 14880000,
+    "daily_target": 28000000,
+    "monthly_tokens": 446400000,
+    "monthly_target": 840000000
+  },
+  "by_agent_estimates": {
+    "dataset_profiler": 4200,
+    "schema_validator": 2800,
+    "missing_value_analyst": 2100,
+    "anomaly_detector": 4400,
+    "distribution_analyst": 3500,
+    "insight_generator": 3800,
+    "data_quality_reporter": 4000
+  }
+}

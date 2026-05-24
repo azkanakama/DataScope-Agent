@@ -1,0 +1,3 @@
+# Runtime: Python 3.10+
+# Public-demo build runs without external dependencies (CSV via stdlib only).
+python-dotenv>=1.0.0

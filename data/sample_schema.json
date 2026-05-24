@@ -1,0 +1,20 @@
+{
+  "name": "retail_transactions_april_2026",
+  "primary_key": "order_id",
+  "columns": [
+    {"name": "order_id",      "type": "integer", "nullable": false, "unique": true},
+    {"name": "customer_id",   "type": "string",  "nullable": false, "pattern": "^C-\\d{4}$"},
+    {"name": "order_date",    "type": "date",    "nullable": false, "format": "YYYY-MM-DD"},
+    {"name": "channel",       "type": "enum",    "values": ["web", "store", "partner"]},
+    {"name": "sku",           "type": "string",  "pattern": "^SKU-[A-Z]{2}-\\d{2}$"},
+    {"name": "category",      "type": "enum",    "values": ["apparel", "electronics", "home", "books"]},
+    {"name": "quantity",      "type": "integer", "min": 1,    "max": 50},
+    {"name": "unit_price",    "type": "number",  "min": 0.01, "max": 9999.99},
+    {"name": "discount_pct",  "type": "number",  "min": 0,    "max": 100},
+    {"name": "total",         "type": "number",  "computed": "quantity * unit_price * (1 - discount_pct/100)"},
+    {"name": "country",       "type": "enum",    "values": ["ID", "SG", "MY", "VN", "TH"]},
+    {"name": "segment",       "type": "enum",    "values": ["retail", "wholesale"]}
+  ],
+  "expected_row_count_min": 40,
+  "expected_row_count_max": 200
+}
